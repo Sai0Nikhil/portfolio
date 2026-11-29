@@ -116,27 +116,7 @@ export default function PortfolioPage() {
   return (
     <main className="min-h-screen bg-white text-[#37352f] py-10 px-6 sm:px-12 md:px-16 selection:bg-[#cde1f8]">
       <div className="max-w-[900px] mx-auto">
-        {/* Top bar info */}
-        <header className="mb-10 flex items-center justify-between border-b border-[rgba(55,53,47,0.08)] pb-4">
-          <div className="flex items-center gap-2 text-xs text-gray-500 font-mono">
-            <span className="inline-block w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-            <span>Live Portfolio</span>
-            <span className="text-gray-300">•</span>
-            <span className="flex items-center gap-1 bg-[#f7f6f3] px-2 py-0.5 rounded text-[11px] border border-[rgba(55,53,47,0.09)]">
-              <Database size={12} className={dataSource === "mongodb" ? "text-emerald-600" : "text-amber-500"} />
-              {dataSource === "mongodb" ? "MongoDB Connected" : "Local / Zero-Config Mode"}
-            </span>
-          </div>
 
-          {previousVersion && (
-            <button
-              onClick={handleRollback}
-              className="text-xs text-gray-600 hover:text-black underline flex items-center gap-1"
-            >
-              Rollback to previous version
-            </button>
-          )}
-        </header>
 
         {/* Page Title */}
         <div className="mb-6">
