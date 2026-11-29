@@ -114,33 +114,33 @@ export default function PortfolioPage() {
   };
 
   return (
-    <main className="min-h-screen bg-white text-[#37352f] py-10 px-6 sm:px-12 md:px-16 selection:bg-[#cde1f8]">
-      <div className="max-w-[900px] mx-auto">
+    <main className="min-h-screen bg-white text-[#37352f] py-12 px-6 sm:px-12 md:px-16 selection:bg-[#cde1f8]">
+      <div className="max-w-[1080px] mx-auto">
 
 
         {/* Page Title */}
-        <div className="mb-6">
-          <h1 className="text-4xl sm:text-[2.5rem] font-bold tracking-tight text-[#37352f]">
+        <div className="mb-8">
+          <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-[#37352f]">
             {data.title}
           </h1>
         </div>
 
         {/* Hero Column List */}
-        <section className="flex flex-col md:flex-row items-center gap-8 md:gap-12 mb-12">
-          <div className="flex-1 space-y-4">
-            <h2 className="text-2xl sm:text-[1.75rem] font-semibold text-[#37352f] leading-tight">
+        <section className="flex flex-col md:flex-row items-center gap-10 md:gap-14 mb-16">
+          <div className="flex-1 space-y-5">
+            <h2 className="text-2xl sm:text-3xl font-bold text-[#37352f] leading-snug">
               {data.heading}
             </h2>
             {data.introLines.map((line, idx) => (
-              <p key={idx} className="text-base text-[#37352f] leading-relaxed">
+              <p key={idx} className="text-lg sm:text-xl text-[#37352f]/90 leading-relaxed font-normal">
                 {line}
               </p>
             ))}
           </div>
 
-          <div className="w-full md:w-[288px] flex justify-center shrink-0">
+          <div className="w-full md:w-[340px] flex justify-center shrink-0">
             {data.avatarImage && (
-              <div className="relative w-64 h-64 sm:w-72 sm:h-72">
+              <div className="relative w-72 h-72 sm:w-80 sm:h-80">
                 <Image
                   src={data.avatarImage}
                   alt="Portfolio avatar"
@@ -155,23 +155,23 @@ export default function PortfolioPage() {
 
         {/* Research & Publications Section */}
         {data.research && data.research.length > 0 && (
-          <section className="mb-14">
-            <div className="flex items-center gap-2 mb-3">
-              <BookOpen size={20} className="text-[#37352f]/70" />
-              <h2 className="text-2xl font-semibold tracking-tight">Research & Publications</h2>
+          <section className="mb-16">
+            <div className="flex items-center gap-2.5 mb-3">
+              <BookOpen size={24} className="text-[#37352f]/80" />
+              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight">Research & Publications</h2>
             </div>
-            <p className="text-xs text-gray-500 mb-4">
+            <p className="text-sm text-gray-500 mb-6">
               Academic contributions, preprints, and research work in distributed systems and HCI.
             </p>
 
-            <div className="space-y-4">
+            <div className="space-y-5">
               {data.research.map((paper) => (
                 <div
                   key={paper.id}
-                  className="p-4 border border-[rgba(55,53,47,0.12)] rounded-lg hover:border-[rgba(55,53,47,0.3)] transition-all bg-[#fafafa]/50"
+                  className="p-5 sm:p-6 border border-[rgba(55,53,47,0.12)] rounded-xl hover:border-[rgba(55,53,47,0.3)] transition-all bg-[#fafafa]/60 shadow-xs"
                 >
-                  <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 mb-1">
-                    <h3 className="text-base font-semibold text-[#37352f] flex items-center gap-2">
+                  <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 mb-1.5">
+                    <h3 className="text-lg sm:text-xl font-bold text-[#37352f] flex items-center gap-2">
                       {paper.title}
                       {paper.link && paper.link !== "#" && (
                         <a
@@ -180,27 +180,27 @@ export default function PortfolioPage() {
                           rel="noreferrer"
                           className="text-gray-400 hover:text-blue-600 transition-colors"
                         >
-                          <ExternalLink size={14} />
+                          <ExternalLink size={16} />
                         </a>
                       )}
                     </h3>
-                    <span className="text-xs font-mono text-gray-500">{paper.year}</span>
+                    <span className="text-sm font-mono text-gray-500">{paper.year}</span>
                   </div>
 
-                  <p className="text-xs font-medium text-emerald-800 mb-2">
+                  <p className="text-sm font-semibold text-emerald-800 mb-2.5">
                     {paper.conferenceOrJournal}
                   </p>
 
-                  <p className="text-sm text-[#37352f]/85 mb-3 leading-relaxed">
+                  <p className="text-base text-[#37352f]/90 mb-4 leading-relaxed">
                     {paper.description}
                   </p>
 
                   {paper.tags && paper.tags.length > 0 && (
-                    <div className="flex flex-wrap gap-1.5">
+                    <div className="flex flex-wrap gap-2">
                       {paper.tags.map((tag, tIdx) => (
                         <span
                           key={tIdx}
-                          className="text-[11px] px-2 py-0.5 rounded bg-[rgba(206,205,202,0.4)] text-[#37352f] font-mono"
+                          className="text-xs px-2.5 py-1 rounded bg-[rgba(206,205,202,0.45)] text-[#37352f] font-mono font-medium"
                         >
                           #{tag}
                         </span>
@@ -214,34 +214,34 @@ export default function PortfolioPage() {
         )}
 
         {/* Skills Section */}
-        <section className="mb-14">
-          <div className="flex items-center gap-2 mb-3">
-            <Sparkles size={20} className="text-[#37352f]/70" />
-            <h2 className="text-2xl font-semibold tracking-tight">Skills</h2>
+        <section className="mb-16">
+          <div className="flex items-center gap-2.5 mb-3">
+            <Sparkles size={24} className="text-[#37352f]/80" />
+            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight">Skills</h2>
           </div>
 
-          <div className="border border-[rgba(55,53,47,0.09)] rounded-lg overflow-hidden">
-            <div className="bg-[#f7f6f3] px-4 py-2 border-b border-[rgba(55,53,47,0.09)] text-xs font-medium text-gray-500 uppercase tracking-wider flex items-center gap-2">
-              <span className="w-3.5 h-3.5 opacity-60">❖</span>
+          <div className="border border-[rgba(55,53,47,0.09)] rounded-xl overflow-hidden shadow-xs">
+            <div className="bg-[#f7f6f3] px-5 py-3 border-b border-[rgba(55,53,47,0.09)] text-xs font-semibold text-gray-500 uppercase tracking-wider flex items-center gap-2">
+              <span className="w-4 h-4 opacity-60">❖</span>
               <span>Name</span>
             </div>
-            <div className="divide-y divide-[rgba(55,53,47,0.09)] bg-white text-sm">
+            <div className="divide-y divide-[rgba(55,53,47,0.09)] bg-white text-base">
               {data.skills.map((skill) => (
                 <div
                   key={skill.id}
-                  className="flex items-center gap-3 px-4 py-2.5 hover:bg-[#fbfbfa] transition-colors"
+                  className="flex items-center gap-3.5 px-5 py-3.5 hover:bg-[#fbfbfa] transition-colors"
                 >
                   {skill.icon ? (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img
                       src={skill.icon}
                       alt={skill.name}
-                      className="w-4 h-4 object-contain opacity-80"
+                      className="w-5 h-5 object-contain opacity-90"
                     />
                   ) : (
-                    <div className="w-4 h-4 rounded bg-gray-200" />
+                    <div className="w-5 h-5 rounded bg-gray-200" />
                   )}
-                  <span className="font-medium text-[#37352f]">{skill.name}</span>
+                  <span className="font-semibold text-[#37352f]">{skill.name}</span>
                 </div>
               ))}
             </div>
@@ -249,33 +249,33 @@ export default function PortfolioPage() {
         </section>
 
         {/* Projects Section */}
-        <section className="mb-14">
-          <div className="flex items-center gap-2 mb-3">
-            <FolderGit2 size={20} className="text-[#37352f]/70" />
-            <h2 className="text-2xl font-semibold tracking-tight">Projects</h2>
+        <section className="mb-16">
+          <div className="flex items-center gap-2.5 mb-3">
+            <FolderGit2 size={24} className="text-[#37352f]/80" />
+            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight">Projects</h2>
           </div>
 
-          <div className="border border-[rgba(55,53,47,0.09)] rounded-lg overflow-x-auto">
-            <table className="w-full text-left text-sm border-collapse">
+          <div className="border border-[rgba(55,53,47,0.09)] rounded-xl overflow-x-auto shadow-xs">
+            <table className="w-full text-left text-base border-collapse">
               <thead>
-                <tr className="bg-[#f7f6f3] border-b border-[rgba(55,53,47,0.09)] text-xs text-gray-500">
-                  <th className="py-2.5 px-4 font-normal w-5/12">Name</th>
-                  <th className="py-2.5 px-4 font-normal w-4/12">Text</th>
-                  <th className="py-2.5 px-4 font-normal w-3/12">Service</th>
+                <tr className="bg-[#f7f6f3] border-b border-[rgba(55,53,47,0.09)] text-xs text-gray-500 font-semibold uppercase tracking-wider">
+                  <th className="py-3 px-5 font-semibold w-5/12">Name</th>
+                  <th className="py-3 px-5 font-semibold w-4/12">Text</th>
+                  <th className="py-3 px-5 font-semibold w-3/12">Service</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[rgba(55,53,47,0.09)]">
                 {data.projects.map((proj) => (
                   <tr key={proj.id} className="hover:bg-[#fbfbfa] transition-colors">
-                    <td className="py-3 px-4 font-medium flex items-center gap-2">
-                      <FolderGit2 size={16} className="text-gray-400 shrink-0" />
+                    <td className="py-4 px-5 font-bold text-[#37352f] flex items-center gap-2.5">
+                      <FolderGit2 size={18} className="text-gray-400 shrink-0" />
                       <span>{proj.title}</span>
                     </td>
-                    <td className="py-3 px-4 text-gray-600 leading-normal">
+                    <td className="py-4 px-5 text-gray-700 leading-relaxed text-sm sm:text-base">
                       {proj.description}
                     </td>
-                    <td className="py-3 px-4">
-                      <span className="inline-block px-2 py-0.5 text-xs bg-[rgba(206,205,202,0.5)] rounded font-medium text-[#37352f]">
+                    <td className="py-4 px-5">
+                      <span className="inline-block px-2.5 py-1 text-xs sm:text-sm bg-[rgba(206,205,202,0.5)] rounded-md font-semibold text-[#37352f]">
                         {proj.service}
                       </span>
                     </td>
@@ -287,19 +287,19 @@ export default function PortfolioPage() {
         </section>
 
         {/* Services & Pricing Section */}
-        <section className="mb-14">
-          <div className="flex items-center gap-2 mb-3">
-            <Briefcase size={20} className="text-[#37352f]/70" />
-            <h2 className="text-2xl font-semibold tracking-tight">Services</h2>
+        <section className="mb-16">
+          <div className="flex items-center gap-2.5 mb-3">
+            <Briefcase size={24} className="text-[#37352f]/80" />
+            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight">Services</h2>
           </div>
 
-          <div className="border border-[rgba(55,53,47,0.09)] rounded-lg overflow-x-auto">
-            <table className="w-full text-left text-sm border-collapse">
+          <div className="border border-[rgba(55,53,47,0.09)] rounded-xl overflow-x-auto shadow-xs">
+            <table className="w-full text-left text-base border-collapse">
               <thead>
                 <tr className="border-b border-[rgba(55,53,47,0.09)] bg-[#f7f6f3]">
-                  <th className="py-3 px-4 w-1/4 font-semibold text-gray-600">Plan</th>
+                  <th className="py-4 px-5 w-1/4 font-semibold text-gray-600">Plan</th>
                   {data.services.map((srv, idx) => (
-                    <th key={idx} className="py-3 px-4 font-bold text-[#37352f]">
+                    <th key={idx} className="py-4 px-5 font-bold text-lg text-[#37352f]">
                       {srv.name}
                     </th>
                   ))}
@@ -307,29 +307,29 @@ export default function PortfolioPage() {
               </thead>
               <tbody className="divide-y divide-[rgba(55,53,47,0.09)]">
                 <tr>
-                  <td className="py-3 px-4 font-semibold text-gray-600 align-top">Description</td>
+                  <td className="py-4 px-5 font-semibold text-gray-600 align-top">Description</td>
                   {data.services.map((srv, idx) => (
-                    <td key={idx} className="py-3 px-4 text-gray-700 align-top">
+                    <td key={idx} className="py-4 px-5 text-gray-700 align-top text-sm sm:text-base leading-relaxed">
                       {srv.description}
                     </td>
                   ))}
                 </tr>
                 <tr>
-                  <td className="py-3 px-4 font-semibold text-gray-600 align-top">Pricing</td>
+                  <td className="py-4 px-5 font-semibold text-gray-600 align-top">Pricing</td>
                   {data.services.map((srv, idx) => (
-                    <td key={idx} className="py-3 px-4 font-semibold text-[#37352f] align-top">
+                    <td key={idx} className="py-4 px-5 font-bold text-[#37352f] align-top text-base">
                       {srv.pricing}
                     </td>
                   ))}
                 </tr>
                 <tr>
-                  <td className="py-3 px-4 font-semibold text-gray-600 align-top">Features</td>
+                  <td className="py-4 px-5 font-semibold text-gray-600 align-top">Features</td>
                   {data.services.map((srv, idx) => (
-                    <td key={idx} className="py-3 px-4 align-top">
-                      <ul className="space-y-1">
+                    <td key={idx} className="py-4 px-5 align-top">
+                      <ul className="space-y-1.5">
                         {srv.features.map((f, fIdx) => (
-                          <li key={fIdx} className="text-gray-700 flex items-start gap-1.5">
-                            <span className="text-gray-400">•</span>
+                          <li key={fIdx} className="text-gray-700 flex items-start gap-2 text-sm sm:text-base">
+                            <span className="text-gray-400 font-bold">•</span>
                             <span>{f}</span>
                           </li>
                         ))}
@@ -342,14 +342,14 @@ export default function PortfolioPage() {
           </div>
         </section>
 
-        {/* Let's Work Together Contact Section */}
-        <section className="mb-14">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center p-6 rounded-xl border border-[rgba(55,53,47,0.09)] bg-[#fbfbfa]">
+        {/* Let’s Work Together Contact Section */}
+        <section className="mb-16">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center p-8 rounded-2xl border border-[rgba(55,53,47,0.09)] bg-[#fbfbfa] shadow-xs">
             <div>
-              <h2 className="text-2xl font-bold tracking-tight mb-2 text-[#37352f]">
+              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight mb-3 text-[#37352f]">
                 Let’s Work Together
               </h2>
-              <p className="text-sm text-gray-600 leading-relaxed mb-4">
+              <p className="text-base text-gray-600 leading-relaxed mb-4">
                 {data.contactText}
               </p>
             </div>
@@ -358,20 +358,20 @@ export default function PortfolioPage() {
                 href={data.contactLink}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-2 px-5 py-2.5 bg-white border border-[#d3d1cb] hover:border-black rounded-lg text-xs font-mono text-[#37352f] shadow-xs hover:shadow-sm transition-all"
+                className="inline-flex items-center gap-2.5 px-6 py-3 bg-white border border-[#d3d1cb] hover:border-black rounded-xl text-sm font-semibold text-[#37352f] shadow-xs hover:shadow-sm transition-all"
               >
                 <span>{data.contactButtonText || data.contactLink}</span>
-                <ExternalLink size={14} className="opacity-70" />
+                <ExternalLink size={16} className="opacity-70" />
               </a>
             </div>
           </div>
         </section>
 
         {/* FAQs Callout Accordion */}
-        <section className="mb-20">
-          <div className="bg-[rgba(240,239,237,1)] border border-[rgba(55,53,47,0.09)] rounded-xl p-6">
-            <h3 className="font-bold text-base text-[#37352f] mb-3 flex items-center gap-2">
-              <HelpCircle size={18} />
+        <section className="mb-24">
+          <div className="bg-[rgba(240,239,237,1)] border border-[rgba(55,53,47,0.09)] rounded-2xl p-7 sm:p-8">
+            <h3 className="font-bold text-lg sm:text-xl text-[#37352f] mb-3 flex items-center gap-2.5">
+              <HelpCircle size={22} />
               FAQs
             </h3>
             <hr className="border-t border-[rgba(55,53,47,0.09)] my-4" />
@@ -383,22 +383,22 @@ export default function PortfolioPage() {
                   <div key={faq.id} className="border-b border-[rgba(55,53,47,0.08)] pb-4 last:border-b-0">
                     <button
                       onClick={() => toggleFaq(faq.id)}
-                      className="w-full flex items-center justify-between text-left font-semibold text-sm hover:text-black py-1"
+                      className="w-full flex items-center justify-between text-left font-semibold text-base sm:text-lg hover:text-black py-1.5"
                     >
-                      <span className="flex items-center gap-2">
-                        {isOpen ? <ChevronDown size={16} /> : <ChevronRight size={16} />}
+                      <span className="flex items-center gap-2.5">
+                        {isOpen ? <ChevronDown size={18} /> : <ChevronRight size={18} />}
                         {faq.question}
                       </span>
                     </button>
 
                     {isOpen && (
-                      <div className="pl-6 pt-3 space-y-3">
-                        <ol className="list-decimal list-outside space-y-2 text-sm text-gray-700">
+                      <div className="pl-7 pt-3 space-y-3">
+                        <ol className="list-decimal list-outside space-y-2.5 text-base text-gray-700">
                           {faq.steps.map((st, sIdx) => (
-                            <li key={sIdx} className="pl-1">
+                            <li key={sIdx} className="pl-1 leading-relaxed">
                               <p className="mb-2">{st.text}</p>
                               {st.image && (
-                                <div className="my-2 border border-[rgba(55,53,47,0.12)] rounded overflow-hidden max-w-lg bg-white p-1">
+                                <div className="my-3 border border-[rgba(55,53,47,0.12)] rounded-lg overflow-hidden max-w-xl bg-white p-1">
                                   {/* eslint-disable-next-line @next/next/no-img-element */}
                                   <img
                                     src={st.image}
