@@ -1,12 +1,15 @@
 export interface SkillItem {
   id: string;
   name: string;
+  category?: string;
   icon?: string;
   link?: string;
 }
 
 export interface ProjectItem {
   id: string;
+  period?: string;
+  role?: string;
   title: string;
   description: string;
   service: string;
@@ -22,6 +25,38 @@ export interface ResearchItem {
   description: string;
   link?: string;
   tags?: string[];
+}
+
+export interface EducationItem {
+  id: string;
+  period: string;
+  degree: string;
+  institution: string;
+  gpa?: string;
+  highlights: string[];
+}
+
+export interface ExperienceItem {
+  id: string;
+  period: string;
+  role: string;
+  organization: string;
+  highlights: string[];
+}
+
+export interface PatentItem {
+  id: string;
+  date: string;
+  title: string;
+  details: string;
+}
+
+export interface LeadershipItem {
+  id: string;
+  period: string;
+  role: string;
+  organization: string;
+  highlights: string[];
 }
 
 export interface ServiceFeature {
@@ -52,10 +87,23 @@ export interface PortfolioData {
   title: string;
   heading: string;
   introLines: string[];
+  researchInterests?: string;
+  email?: string;
+  phone?: string;
+  linkedinUrl?: string;
+  githubUrl?: string;
+  cvUrl?: string;
   avatarImage: string;
-  skills: SkillItem[];
-  projects: ProjectItem[];
+  education?: EducationItem[];
+  experience?: ExperienceItem[];
   research: ResearchItem[];
+  patents?: PatentItem[];
+  projects: ProjectItem[];
+  leadership?: LeadershipItem[];
+  skills: SkillItem[];
+  certifications?: string[];
+  honors?: string[];
+  languages?: string[];
   services: ServicePlan[];
   contactText: string;
   contactLink: string;

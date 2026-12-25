@@ -22,7 +22,7 @@ export async function GET() {
     const db = client.db(DB_NAME);
     const collection = db.collection(COLLECTION_NAME);
 
-    let doc = await collection.findOne({ type: "main_portfolio" });
+    const doc = await collection.findOne({ type: "main_portfolio" });
 
     if (!doc) {
       // Seed initial data to MongoDB
